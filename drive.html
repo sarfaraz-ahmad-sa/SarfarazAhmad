@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Sarfaraz.dev — 3D Developer Garage</title>
+<title>Sarfaraz.dev — Vice Karachi · 3D Garage</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 <style>
@@ -123,7 +123,7 @@
   <div class="logo">🚗</div>
   <div>
     <div class="t1">sarfaraz<em>.dev</em></div>
-    <div class="t2">3D DEVELOPER GARAGE</div>
+    <div class="t2">VICE KARACHI · 3D GARAGE</div>
   </div>
 </div>
 
@@ -188,9 +188,9 @@
 
 <div id="intro">
   <div class="box">
-    <div class="kicker">Sarfaraz Ahmad · Interactive Portfolio</div>
-    <h1>Welcome to my <span>3D Developer Garage</span></h1>
-    <p>Take a tiny neon car for a spin around my open-source projects and enterprise systems. Drive into a glowing pad to explore it.</p>
+    <div class="kicker">Sarfaraz Ahmad · Vice Karachi · Interactive Portfolio</div>
+    <h1>Welcome to <span>Vice Karachi</span> — my 3D Garage</h1>
+    <p>Take a neon car for a sunset spin through Vice Karachi — palm-lined boulevard, art-deco skyline, traffic and glowing project pads. Drive into a pad to explore it.</p>
     <button class="start" id="start-btn">Start Driving →</button>
     <div class="keys"><span><b>W A S D</b> drive</span><span><b>Space</b> brake</span><span><b>R</b> reset</span></div>
   </div>
@@ -219,19 +219,19 @@ renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.15;
+renderer.toneMappingExposure = 1.22;
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x050816);
-scene.fog = new THREE.FogExp2(0x070b1e, 0.0075);
+scene.background = new THREE.Color(0x1a0b3d);
+scene.fog = new THREE.FogExp2(0x3a125c, 0.0048);
 
 const camera = new THREE.PerspectiveCamera(56, window.innerWidth / window.innerHeight, 0.1, 600);
 camera.position.set(0, 7, 14);
 
 /* LIGHTS */
-scene.add(new THREE.HemisphereLight(0x93c5fd, 0x1e1b4b, 1.35));
-const moonLight = new THREE.DirectionalLight(0xfff4e0, 2.1);
-moonLight.position.set(38, 66, 26);
+scene.add(new THREE.HemisphereLight(0xffb7a8, 0x2d1b69, 1.55));
+const moonLight = new THREE.DirectionalLight(0xffb36b, 2.6);
+moonLight.position.set(-52, 38, -72);
 moonLight.castShadow = true;
 moonLight.shadow.mapSize.set(2048, 2048);
 moonLight.shadow.camera.left = -75; moonLight.shadow.camera.right = 75;
@@ -239,67 +239,98 @@ moonLight.shadow.camera.top = 75; moonLight.shadow.camera.bottom = -75;
 moonLight.shadow.camera.near = 1; moonLight.shadow.camera.far = 180;
 moonLight.shadow.bias = -0.0005;
 scene.add(moonLight);
-const fill = new THREE.DirectionalLight(0xa855f7, 0.7);
-fill.position.set(-40, 24, -30);
+const fill = new THREE.DirectionalLight(0x7c3aed, 1.15);
+fill.position.set(48, 28, 34);
 scene.add(fill);
 
 /* ============================================================
-   SKY — stars + moon
+   SKY — Vice Karachi sunset gradient, synthwave sun & stars
 ============================================================ */
 (function buildSky() {
+  // Gradient sky dome
+  const skyGeo = new THREE.SphereGeometry(430, 36, 24);
+  const skyMat = new THREE.ShaderMaterial({
+    side: THREE.BackSide, depthWrite: false, fog: false,
+    uniforms: {
+      topColor: { value: new THREE.Color(0x070420) },
+      midColor: { value: new THREE.Color(0x4b167a) },
+      lowColor: { value: new THREE.Color(0xe0468f) },
+      horizonColor: { value: new THREE.Color(0xffb35c) }
+    },
+    vertexShader: 'varying float vY; void main(){ vY = normalize(position).y; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: `varying float vY; uniform vec3 topColor; uniform vec3 midColor; uniform vec3 lowColor; uniform vec3 horizonColor;
+      void main(){
+        float h = clamp(vY * 0.5 + 0.5, 0.0, 1.0);
+        vec3 col = mix(horizonColor, lowColor, smoothstep(0.46, 0.56, h));
+        col = mix(col, midColor, smoothstep(0.54, 0.66, h));
+        col = mix(col, topColor, smoothstep(0.64, 0.86, h));
+        gl_FragColor = vec4(col, 1.0);
+      }`
+  });
+  scene.add(new THREE.Mesh(skyGeo, skyMat));
+
+  // Stars (subtle in early sunset)
   const starGeo = new THREE.BufferGeometry();
-  const count = 1100;
+  const count = 700;
   const pos = new Float32Array(count * 3);
   for (let i = 0; i < count; i++) {
-    const r = 190 + Math.random() * 190;
+    const r = 250 + Math.random() * 150;
     const theta = Math.random() * Math.PI * 2;
-    const phi = Math.acos(0.08 + Math.random() * 0.92);
+    const phi = Math.acos(0.28 + Math.random() * 0.72);
     pos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-    pos[i * 3 + 1] = r * Math.cos(phi) + 18;
+    pos[i * 3 + 1] = r * Math.cos(phi) + 40;
     pos[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
   }
   starGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xcfe8ff, size: 1.1, transparent: true, opacity: 0.85, depthWrite: false }));
+  const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xffe4f1, size: 1.25, transparent: true, opacity: 0.62, depthWrite: false, fog: false }));
   scene.add(stars);
 
-  const moon = new THREE.Mesh(new THREE.SphereGeometry(11, 40, 40), new THREE.MeshBasicMaterial({ color: 0xdbeafe }));
-  moon.position.set(95, 82, -150);
-  scene.add(moon);
-  const halo = new THREE.Mesh(new THREE.SphereGeometry(17, 32, 32), new THREE.MeshBasicMaterial({ color: 0x60a5fa, transparent: true, opacity: 0.12, depthWrite: false }));
-  halo.position.copy(moon.position);
-  scene.add(halo);
+  // Synthwave striped sun
+  const sunCanvas = document.createElement('canvas'); sunCanvas.width = 512; sunCanvas.height = 512;
+  const sc = sunCanvas.getContext('2d');
+  const grd = sc.createRadialGradient(256, 256, 20, 256, 256, 248);
+  grd.addColorStop(0, '#fff7c2'); grd.addColorStop(0.38, '#ffd166'); grd.addColorStop(0.72, '#ff6b9d'); grd.addColorStop(1, '#c026d3');
+  sc.fillStyle = grd; sc.beginPath(); sc.arc(256, 256, 246, 0, Math.PI * 2); sc.fill();
+  sc.globalCompositeOperation = 'destination-out';
+  for (let i = 0; i < 7; i++) { const y = 292 + i * 26; sc.fillRect(0, y, 512, 5 + i * 2.6); }
+  const sunTex = new THREE.CanvasTexture(sunCanvas); sunTex.colorSpace = THREE.SRGBColorSpace;
+  const sun = new THREE.Sprite(new THREE.SpriteMaterial({ map: sunTex, transparent: true, depthWrite: false, fog: false }));
+  sun.scale.set(110, 110, 1); sun.position.set(-88, 46, -232); scene.add(sun);
+  const sunHaloTex = (() => { const c = document.createElement('canvas'); c.width = 256; c.height = 256; const x = c.getContext('2d'); const g = x.createRadialGradient(128, 128, 0, 128, 128, 128); g.addColorStop(0, 'rgba(255,160,120,.55)'); g.addColorStop(0.5, 'rgba(255,90,160,.22)'); g.addColorStop(1, 'rgba(255,90,160,0)'); x.fillStyle = g; x.fillRect(0, 0, 256, 256); return new THREE.CanvasTexture(c); })();
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: sunHaloTex, transparent: true, depthWrite: false, fog: false, blending: THREE.AdditiveBlending }));
+  halo.scale.set(230, 230, 1); halo.position.copy(sun.position); halo.position.z -= 2; scene.add(halo);
 })();
 
 /* ============================================================
    ISLAND / GROUND
 ============================================================ */
-const groundMat = new THREE.MeshStandardMaterial({ color: 0x0b1a2e, roughness: 0.92, metalness: 0.08 });
+const groundMat = new THREE.MeshStandardMaterial({ color: 0x24143f, roughness: 0.9, metalness: 0.12 });
 const ground = new THREE.Mesh(new THREE.CircleGeometry(92, 96), groundMat);
 ground.rotation.x = -Math.PI / 2;
 ground.receiveShadow = true;
 scene.add(ground);
 
 // Outer water ring (decorative)
-const water = new THREE.Mesh(new THREE.RingGeometry(92, 260, 96, 1), new THREE.MeshBasicMaterial({ color: 0x071024, transparent: true, opacity: 0.9, side: THREE.DoubleSide }));
+const water = new THREE.Mesh(new THREE.RingGeometry(92, 260, 96, 1), new THREE.MeshBasicMaterial({ color: 0x102a68, transparent: true, opacity: 0.94, side: THREE.DoubleSide }));
 water.rotation.x = -Math.PI / 2;
 water.position.y = -0.08;
 scene.add(water);
 
 // Island rim
-const rim = new THREE.Mesh(new THREE.TorusGeometry(92, 0.9, 12, 120), new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0ea5e9, emissiveIntensity: 1.1, roughness: 0.3 }));
+const rim = new THREE.Mesh(new THREE.TorusGeometry(92, 0.9, 12, 120), new THREE.MeshStandardMaterial({ color: 0xff5fb5, emissive: 0xff2d95, emissiveIntensity: 1.3, roughness: 0.3 }));
 rim.rotation.x = Math.PI / 2;
 rim.position.y = 0.1;
 scene.add(rim);
 
 // Circular road ring
-const road = new THREE.Mesh(new THREE.RingGeometry(50, 63, 128), new THREE.MeshStandardMaterial({ color: 0x121b36, roughness: 0.78, metalness: 0.18 }));
+const road = new THREE.Mesh(new THREE.RingGeometry(50, 63, 128), new THREE.MeshStandardMaterial({ color: 0x1a1236, roughness: 0.72, metalness: 0.24 }));
 road.rotation.x = -Math.PI / 2;
 road.position.y = 0.02;
 road.receiveShadow = true;
 scene.add(road);
 
 // Roundabout plaza
-const plaza = new THREE.Mesh(new THREE.CircleGeometry(19, 64), new THREE.MeshStandardMaterial({ color: 0x121b36, roughness: 0.78, metalness: 0.18 }));
+const plaza = new THREE.Mesh(new THREE.CircleGeometry(19, 64), new THREE.MeshStandardMaterial({ color: 0x1a1236, roughness: 0.72, metalness: 0.24 }));
 plaza.rotation.x = -Math.PI / 2;
 plaza.position.y = 0.021;
 plaza.receiveShadow = true;
@@ -310,15 +341,15 @@ function addRing(radius, tube, color, emissive, y = 0.12) {
   const m = new THREE.Mesh(new THREE.TorusGeometry(radius, tube, 8, 160), new THREE.MeshStandardMaterial({ color, emissive, emissiveIntensity: 1.6, roughness: 0.3 }));
   m.rotation.x = Math.PI / 2; m.position.y = y; scene.add(m); return m;
 }
-addRing(63.2, 0.16, 0x38bdf8, 0x0ea5e9);
-addRing(49.8, 0.16, 0xa855f7, 0x7c3aed);
-addRing(19.3, 0.14, 0x22d3ee, 0x0891b2);
+addRing(63.2, 0.18, 0xff4fa3, 0xff2d95);
+addRing(49.8, 0.16, 0x38bdf8, 0x0ea5e9);
+addRing(19.3, 0.14, 0xffc857, 0xff9f1c);
 // Central hologram ring
 const centerRing = new THREE.Mesh(new THREE.TorusGeometry(7.4, 0.2, 10, 80), new THREE.MeshStandardMaterial({ color: 0x67e8f9, emissive: 0x22d3ee, emissiveIntensity: 2 }));
 centerRing.rotation.x = Math.PI / 2; centerRing.position.y = 1.6; scene.add(centerRing);
 
 // Dashed lane markers on ring road
-const dashMat = new THREE.MeshStandardMaterial({ color: 0x93c5fd, emissive: 0x3b82f6, emissiveIntensity: 0.75, roughness: 0.4 });
+const dashMat = new THREE.MeshStandardMaterial({ color: 0xffe4a3, emissive: 0xffb020, emissiveIntensity: 0.95, roughness: 0.4 });
 for (let i = 0; i < 64; i++) {
   const a = (i / 64) * Math.PI * 2;
   const dash = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.04, 2.2), dashMat);
@@ -329,7 +360,7 @@ for (let i = 0; i < 64; i++) {
 // Crosswalks near 4 compass points
 for (const angle of [0, Math.PI / 2, Math.PI, Math.PI * 1.5]) {
   for (let j = 0; j < 5; j++) {
-    const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.04, 8), new THREE.MeshStandardMaterial({ color: 0x94a3b8, emissive: 0x475569, emissiveIntensity: 0.4 }));
+    const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.04, 8), new THREE.MeshStandardMaterial({ color: 0xf1e7ff, emissive: 0x6d28d9, emissiveIntensity: 0.45 }));
     stripe.position.set(Math.cos(angle) * 56.5 + (j - 2) * 1.1 * Math.cos(angle + Math.PI / 2), 0.055, Math.sin(angle) * 56.5 + (j - 2) * 1.1 * Math.sin(angle + Math.PI / 2));
     stripe.rotation.y = -angle + Math.PI / 2;
     scene.add(stripe);
@@ -418,13 +449,49 @@ function isFreeSpot(x, z) {
   for (const zn of zones) if (Math.hypot(x - zn.x, z - zn.z) < 11) return false;
   return true;
 }
+// --- Vice Karachi palm trees ---
+const palms = [];
+const palmTrunkMat = new THREE.MeshStandardMaterial({ color: 0x8b5e3c, roughness: 0.95 });
+const palmLeafMats = [0x0f766e, 0x059669, 0x15803d, 0x047857, 0x0d9488].map(c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.8, side: THREE.DoubleSide, flatShading: true }));
+function makePalm(x, z, s = 1) {
+  const g = new THREE.Group();
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.2 * s, 0.42 * s, 6.6 * s, 7), palmTrunkMat);
+  trunk.position.y = 3.3 * s; trunk.rotation.z = (rng() - 0.5) * 0.16; trunk.castShadow = true; g.add(trunk);
+  const crown = new THREE.Group(); crown.position.y = 6.55 * s; crown.position.x = -trunk.rotation.z * 3.2 * s;
+  const leafGeo = new THREE.ConeGeometry(0.44 * s, 3.9 * s, 4); leafGeo.translate(0, 1.95 * s, 0);
+  for (let i = 0; i < 9; i++) {
+    const pivot = new THREE.Group(); pivot.rotation.y = (i / 9) * Math.PI * 2 + rng() * 0.25;
+    const leaf = new THREE.Mesh(leafGeo, palmLeafMats[Math.floor(rng() * palmLeafMats.length)]);
+    leaf.rotation.z = -Math.PI / 2 - 0.16 - (i % 3) * 0.11; leaf.castShadow = true; pivot.add(leaf); crown.add(pivot);
+  }
+  const coconutMat = new THREE.MeshStandardMaterial({ color: 0x4a2f1b, roughness: 0.9 });
+  for (let i = 0; i < 3; i++) { const nut = new THREE.Mesh(new THREE.SphereGeometry(0.22 * s, 8, 8), coconutMat); const a = i / 3 * Math.PI * 2; nut.position.set(Math.cos(a) * 0.35 * s, -0.25 * s, Math.sin(a) * 0.35 * s); crown.add(nut); }
+  g.add(crown); g.position.set(x, 0, z); g.rotation.y = rng() * Math.PI; scene.add(g);
+  palms.push({ crown, phase: rng() * Math.PI * 2, baseY: crown.position.y });
+}
 let placed = 0, tries = 0;
-while (placed < 52 && tries < 800) {
+while (placed < 16 && tries < 900) {
   tries++;
   const a = rng() * Math.PI * 2, r = 24 + rng() * 60;
   const x = Math.cos(a) * r, z = Math.sin(a) * r;
   if (!isFreeSpot(x, z)) continue;
   makeTree(x, z, 0.7 + rng() * 0.85); placed++;
+}
+// Palm rows along the boulevard and around the island
+for (let i = 0; i < 26; i++) {
+  const a = (i / 26) * Math.PI * 2 + 0.12;
+  const r = i % 2 === 0 ? 69.5 : 71.5;
+  makePalm(Math.cos(a) * r, Math.sin(a) * r, 0.85 + (i % 3) * 0.07);
+}
+placed = 0; tries = 0;
+while (placed < 24 && tries < 900) {
+  tries++;
+  const a = rng() * Math.PI * 2, r = 24 + rng() * 62;
+  const x = Math.cos(a) * r, z = Math.sin(a) * r;
+  if (!isFreeSpot(x, z)) continue;
+  // keep clear of the road-side palm rows
+  if (Math.hypot(x, z) > 66) continue;
+  makePalm(x, z, 0.7 + rng() * 0.8); placed++;
 }
 
 // Crystals / glowing rocks
@@ -459,6 +526,144 @@ for (let i = 0; i < 16; i++) {
   const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.32, 12, 12), new THREE.MeshBasicMaterial({ color: bulbCol })); bulb.position.set(x, 5.35, z); scene.add(bulb);
   const halo = new THREE.Mesh(new THREE.SphereGeometry(0.7, 12, 12), new THREE.MeshBasicMaterial({ color: bulbCol, transparent: true, opacity: 0.16, depthWrite: false })); halo.position.copy(bulb.position); scene.add(halo);
 }
+
+/* ============================================================
+   VICE KARACHI — ocean waves, art-deco skyline, signs, blimp, traffic
+============================================================ */
+// Animated ocean wave rings
+const waveRings = [];
+for (let i = 0; i < 4; i++) {
+  const w = new THREE.Mesh(new THREE.TorusGeometry(100, 0.16, 6, 160), new THREE.MeshBasicMaterial({ color: i % 2 ? 0xff7ad9 : 0x67e8f9, transparent: true, opacity: 0.25, depthWrite: false }));
+  w.rotation.x = Math.PI / 2; w.position.y = 0.04; w.userData.phase = i / 4; scene.add(w); waveRings.push(w);
+}
+
+// Neon glass water shimmer plane lines (decorative grid on ocean)
+const oceanGrid = new THREE.Group();
+for (let i = 0; i < 12; i++) {
+  const r = 98 + i * 11;
+  const line = new THREE.Mesh(new THREE.TorusGeometry(r, 0.055, 4, 128), new THREE.MeshBasicMaterial({ color: i % 2 ? 0x38bdf8 : 0xff4fa3, transparent: true, opacity: 0.20 - i * 0.012, depthWrite: false }));
+  line.rotation.x = Math.PI / 2; line.position.y = -0.03; oceanGrid.add(line);
+}
+scene.add(oceanGrid);
+
+// Pastel art-deco skyline beyond the water
+const buildingMats = [];
+const facadePalette = [
+  { base: '#ff7eb6', accent: '#22d3ee', windows: '#ffe9a8' },
+  { base: '#ffb07c', accent: '#ff4fa3', windows: '#fff3c4' },
+  { base: '#7dd3fc', accent: '#f472b6', windows: '#ffe9a8' },
+  { base: '#c4b5fd', accent: '#facc15', windows: '#ffe4f1' },
+  { base: '#5eead4', accent: '#ff4fa3', windows: '#fff7c2' },
+  { base: '#f9a8d4', accent: '#38bdf8', windows: '#ffe9a8' }
+];
+function facadeMaterial(p) {
+  const c = document.createElement('canvas'); c.width = 128; c.height = 256; const x = c.getContext('2d');
+  const g = x.createLinearGradient(0, 0, 0, 256); g.addColorStop(0, p.base); g.addColorStop(1, '#3b1d5e');
+  x.fillStyle = g; x.fillRect(0, 0, 128, 256);
+  // art-deco speed lines
+  x.fillStyle = 'rgba(255,255,255,.18)'; for (let i = 0; i < 4; i++) x.fillRect(0, 14 + i * 8, 128, 2);
+  // neon roofline
+  x.fillStyle = p.accent; x.fillRect(0, 0, 128, 5); x.fillRect(0, 250, 128, 6);
+  // windows grid
+  for (let row = 0; row < 15; row++) for (let col = 0; col < 6; col++) {
+    const lit = Math.random() < 0.62;
+    x.fillStyle = lit ? p.windows : 'rgba(15,10,40,.55)';
+    x.globalAlpha = lit ? 0.72 + Math.random() * 0.28 : 1;
+    x.fillRect(10 + col * 19, 28 + row * 14, 10, 8);
+  }
+  x.globalAlpha = 1;
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+  return new THREE.MeshStandardMaterial({ map: tex, emissiveMap: tex, emissive: 0xffffff, emissiveIntensity: 0.34, roughness: 0.62, metalness: 0.22 });
+}
+for (let i = 0; i < 38; i++) {
+  const a = (i / 38) * Math.PI * 2 + (rng() - 0.5) * 0.08;
+  const r = 108 + rng() * 62;
+  const w = 7 + rng() * 9, d = 7 + rng() * 8, h = 9 + Math.pow(rng(), 1.6) * 40;
+  const mat = buildingMats[i % facadePalette.length] || (buildingMats[i % facadePalette.length] = facadeMaterial(facadePalette[i % facadePalette.length]));
+  const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+  b.position.set(Math.cos(a) * r, h / 2 - 0.3, Math.sin(a) * r); b.rotation.y = -a;
+  scene.add(b);
+  // rooftop neon crown on some towers
+  if (i % 3 === 0) {
+    const capCol = [0x22d3ee, 0xff4fa3, 0xfacc15][i % 3];
+    const cap = new THREE.Mesh(new THREE.BoxGeometry(w * 0.72, 0.5, d * 0.72), new THREE.MeshBasicMaterial({ color: capCol }));
+    cap.position.set(b.position.x, h + 0.05, b.position.z); cap.rotation.y = -a; scene.add(cap);
+    const spire = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 5, 6), new THREE.MeshBasicMaterial({ color: capCol }));
+    spire.position.set(b.position.x, h + 2.6, b.position.z); scene.add(spire);
+  }
+}
+
+// Iconic neon KARACHI sign across the water
+function signTexture(lines, w = 1024, h = 320, accent = '#22d3ee') {
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d');
+  x.clearRect(0, 0, w, h);
+  const g = x.createLinearGradient(0, 0, w, h); g.addColorStop(0, 'rgba(7,5,28,.92)'); g.addColorStop(1, 'rgba(30,10,62,.92)');
+  x.fillStyle = g; x.beginPath(); x.roundRect(10, 10, w - 20, h - 20, 42); x.fill();
+  x.lineWidth = 8; x.strokeStyle = accent; x.shadowColor = accent; x.shadowBlur = 28; x.stroke();
+  x.shadowBlur = 0; x.textAlign = 'center';
+  x.fillStyle = '#ffffff'; x.font = '800 ' + (h > 240 ? 148 : 84) + 'px Syne, Outfit, sans-serif';
+  x.shadowColor = accent; x.shadowBlur = 24; x.fillText(lines[0], w / 2, h * (lines.length > 1 ? 0.5 : 0.64));
+  if (lines[1]) { x.fillStyle = accent; x.font = '700 48px "JetBrains Mono", monospace'; x.fillText(lines[1], w / 2, h * 0.82); }
+  x.shadowBlur = 0;
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+}
+const citySign = new THREE.Sprite(new THREE.SpriteMaterial({ map: signTexture(['KARACHI', 'VICE CITY · AFTER DARK'], 1024, 360, '#ff4fa3'), transparent: true, depthWrite: false, fog: false }));
+citySign.scale.set(78, 27, 1); citySign.position.set(0, 42, -128); scene.add(citySign);
+
+// Animated blimp orbiting the city
+const blimp = new THREE.Group();
+const balloon = new THREE.Mesh(new THREE.SphereGeometry(4.4, 24, 18), new THREE.MeshStandardMaterial({ color: 0xffb7d5, emissive: 0xff4fa3, emissiveIntensity: 0.25, roughness: 0.4, metalness: 0.3 }));
+balloon.scale.set(2.1, 0.95, 0.95); balloon.castShadow = false; blimp.add(balloon);
+const gondola = new THREE.Mesh(new THREE.BoxGeometry(4.8, 0.9, 1.6), new THREE.MeshStandardMaterial({ color: 0x1e1b4b, metalness: 0.6, roughness: 0.4 })); gondola.position.y = -3.6; blimp.add(gondola);
+for (const sz of [-1, 1]) { const fin = new THREE.Mesh(new THREE.BoxGeometry(2.2, 2.4, 0.25), new THREE.MeshBasicMaterial({ color: 0x22d3ee })); fin.position.set(-7.8, 0, sz * 1.2); fin.rotation.x = sz * 0.5; blimp.add(fin); }
+const blimpSign = new THREE.Sprite(new THREE.SpriteMaterial({ map: signTexture(['HIRE SARFARAZ', 'sarfaraz.dev · Full-Stack Developer'], 900, 240, '#22d3ee'), transparent: true, depthWrite: false, fog: false }));
+blimpSign.scale.set(26, 7, 1); blimpSign.position.set(0, -0.2, 4.6); blimp.add(blimpSign);
+scene.add(blimp);
+
+// Karachi road signs around the ring
+const karachiSigns = [
+  { name: 'CLIFTON', sub: 'Sea View · Beach', angle: 0.55, col: '#22d3ee' },
+  { name: 'SADDAR', sub: 'City Centre', angle: 2.1, col: '#facc15' },
+  { name: 'KARACHI', sub: 'Shahrah-e-Faisal', angle: 3.65, col: '#ff4fa3' },
+  { name: 'GULSHAN', sub: 'University Road', angle: 5.2, col: '#34d399' }
+];
+karachiSigns.forEach(sd => {
+  const grp = new THREE.Group();
+  const c = document.createElement('canvas'); c.width = 512; c.height = 180; const x = c.getContext('2d');
+  x.fillStyle = '#0b6b3a'; x.beginPath(); x.roundRect(6, 6, 500, 168, 18); x.fill();
+  x.lineWidth = 6; x.strokeStyle = '#f8fafc'; x.stroke();
+  x.fillStyle = '#ffffff'; x.textAlign = 'center'; x.font = '800 64px Syne, Outfit, sans-serif'; x.fillText(sd.name, 256, 82);
+  x.fillStyle = '#d1fae5'; x.font = '600 28px "JetBrains Mono", monospace'; x.fillText('↑  ' + sd.sub, 256, 134);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  const board = new THREE.Mesh(new THREE.PlaneGeometry(6.4, 2.2), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.6, metalness: 0.1, side: THREE.DoubleSide, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.18 }));
+  board.position.y = 5.4; grp.add(board);
+  const poleMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.8, roughness: 0.35 });
+  for (const sx of [-2.1, 2.1]) { const post = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.11, 5.2, 6), poleMat); post.position.set(sx, 2.6, 0); grp.add(post); }
+  grp.position.set(Math.cos(sd.angle) * 74, 0, Math.sin(sd.angle) * 74); grp.lookAt(0, 4.5, 0);
+  scene.add(grp);
+});
+
+// Moving traffic around the ring road
+const traffic = [];
+function makeTrafficCar(color, isTaxi = false) {
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.55, 4.0), new THREE.MeshStandardMaterial({ color, metalness: 0.6, roughness: 0.3, emissive: color, emissiveIntensity: 0.15 })); body.position.y = 0.72; body.castShadow = true; g.add(body);
+  const cab = new THREE.Mesh(new THREE.BoxGeometry(1.55, 0.5, 1.8), new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.9, roughness: 0.1 })); cab.position.set(0, 1.22, 0.1); g.add(cab);
+  if (isTaxi) { const top = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.24, 0.46), new THREE.MeshBasicMaterial({ color: 0xfff7c2 })); top.position.set(0, 1.62, 0.1); g.add(top); }
+  const wheelMat = new THREE.MeshStandardMaterial({ color: 0x09090f, roughness: 0.9 });
+  for (const [sx, sz] of [[-1.0,-1.25],[1.0,-1.25],[-1.0,1.25],[1.0,1.25]]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.3, 12), wheelMat); w.rotation.z = Math.PI / 2; w.position.set(sx, 0.38, sz); g.add(w); }
+  const hl = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.13, 0.08), new THREE.MeshBasicMaterial({ color: 0xfff3b0 })); hl.position.set(0, 0.78, -2.02); g.add(hl);
+  const tl = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.13, 0.08), new THREE.MeshBasicMaterial({ color: 0xff2d55 })); tl.position.set(0, 0.78, 2.02); g.add(tl);
+  scene.add(g); return g;
+}
+const trafficSpecs = [
+  { color: 0xff4fa3, r: 53.2, speed: 9.5, a: 0.2, dir: 1 },
+  { color: 0xffd166, r: 53.2, speed: 8.2, a: 2.4, dir: 1, taxi: true },
+  { color: 0x22d3ee, r: 59.8, speed: 8.6, a: 1.1, dir: -1 },
+  { color: 0xc084fc, r: 59.8, speed: 7.4, a: 3.5, dir: -1 },
+  { color: 0x34d399, r: 53.2, speed: 9.0, a: 4.4, dir: 1 },
+];
+for (const sp of trafficSpecs) { const mesh = makeTrafficCar(sp.color, !!sp.taxi); traffic.push({ ...sp, mesh }); }
 
 /* ============================================================
    CAR
@@ -741,6 +946,32 @@ function animate() {
     if (z.light) z.light.intensity = 24 + Math.sin(elapsed * 2 + z.z) * 7;
   }
   zoneOrbs.forEach((orb, i) => { orb.position.y = orb.userData.baseY + Math.sin(elapsed * 2 + i) * 0.3; });
+
+  // Vice Karachi ambience
+  palms.forEach((p, i) => {
+    p.crown.rotation.z = Math.sin(elapsed * 1.25 + p.phase) * 0.045;
+    p.crown.rotation.x = Math.cos(elapsed * 1.05 + p.phase) * 0.04;
+    p.crown.position.y = p.baseY + Math.sin(elapsed * 1.4 + p.phase) * 0.03;
+  });
+  waveRings.forEach((w) => {
+    const phase = (elapsed * 0.10 + w.userData.phase) % 1;
+    const scale = (94 + phase * 150) / 100;
+    w.scale.set(scale, scale, 1);
+    w.material.opacity = (1 - phase) * 0.26;
+  });
+  oceanGrid.rotation.z += dt * 0.004;
+  traffic.forEach((t) => {
+    t.a += dt * (t.speed / t.r) * t.dir;
+    const x = Math.cos(t.a) * t.r, z = Math.sin(t.a) * t.r;
+    t.mesh.position.set(x, 0, z);
+    // local -Z should point along travel tangent
+    t.mesh.rotation.y = (t.dir > 0 ? Math.PI - t.a : -t.a);
+  });
+  const ba = elapsed * 0.075;
+  blimp.position.set(Math.cos(ba) * 78, 31 + Math.sin(elapsed * 1.2) * 0.9, Math.sin(ba) * 78);
+  blimp.rotation.y = Math.PI - ba;
+  blimp.rotation.z = Math.sin(elapsed * 1.1) * 0.035;
+  citySign.material.opacity = 0.94 + Math.sin(elapsed * 2.4) * 0.06;
 
   // HUD
   const kmh = Math.round(Math.abs(carState.speed) * 3.1);
