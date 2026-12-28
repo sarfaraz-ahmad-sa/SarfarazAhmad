@@ -492,7 +492,7 @@ html,body{height:100%;background:#000;font-family:'Outfit',sans-serif;overflow-x
 .d-tile:hover{border-color:#1a1a1a;transform:translateY(-3px);box-shadow:0 20px 40px rgba(0,0,0,.6);}
 .c1{grid-column:span 4;}.c2{grid-column:span 4;}.c3{grid-column:span 4;}
 .c4{grid-column:span 5;}.c5{grid-column:span 7;}
-.c6{grid-column:span 6;}.c7{grid-column:span 6;}
+.c6{grid-column:span 6;}.c7{grid-column:span 6;}.c8{grid-column:span 12;}
 .c-full{grid-column:span 12;}
 .d-tile-feat{background:linear-gradient(135deg,#070f1a,#050a12);border-color:rgba(0,149,246,.1);}
 .d-tile-feat:hover{border-color:rgba(0,149,246,.2);}
@@ -539,6 +539,7 @@ html,body{height:100%;background:#000;font-family:'Outfit',sans-serif;overflow-x
 .badge-mobile{background:rgba(34,197,94,.08);color:#22c55e;border:1px solid rgba(34,197,94,.15);}
 .badge-api{background:rgba(251,146,60,.08);color:#fb923c;border:1px solid rgba(251,146,60,.15);}
 .badge-social{background:rgba(168,85,247,.08);color:#a855f7;border:1px solid rgba(168,85,247,.15);}
+.badge-oss{background:rgba(56,189,248,.10);color:#38bdf8;border:1px solid rgba(56,189,248,.22);}
 
 .d-proj-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:#fff;margin-bottom:8px;letter-spacing:-.5px;}
 .d-proj-short{font-size:13px;color:#333;line-height:1.6;margin-bottom:20px;}
@@ -578,6 +579,8 @@ html,body{height:100%;background:#000;font-family:'Outfit',sans-serif;overflow-x
 .d-modal-title{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:#fff;letter-spacing:-.5px;margin-bottom:10px;}
 .d-modal-body{padding:20px 32px 32px;}
 .d-modal-desc{font-size:14px;color:#555;line-height:1.75;margin-bottom:24px;}
+.d-repo-link{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:10px;background:#0095f6;color:#fff;text-decoration:none;font-size:13px;font-weight:700;font-family:'Syne',sans-serif;margin-bottom:20px;transition:all .2s;}
+.d-repo-link:hover{background:#0081d6;transform:translateY(-1px);}
 .d-modal-feats-title{font-family:'JetBrains Mono',monospace;font-size:10px;color:#333;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px;}
 .d-modal-feats{list-style:none;margin-bottom:24px;}
 .d-modal-feats li{
@@ -668,7 +671,7 @@ html,body{height:100%;background:#000;font-family:'Outfit',sans-serif;overflow-x
   .d-bento{grid-template-columns:repeat(6,1fr);}
   .c1,.c2,.c3{grid-column:span 3;}
   .c4,.c5{grid-column:span 3;}
-  .c6,.c7{grid-column:span 3;}
+  .c6,.c7,.c8{grid-column:span 3;}
   .d-exp{grid-template-columns:1fr;}
   .d-contact-grid{grid-template-columns:repeat(2,1fr);}
 }
@@ -678,7 +681,7 @@ html,body{height:100%;background:#000;font-family:'Outfit',sans-serif;overflow-x
   .d-hero{padding:60px 20px;}
   .d-projects-grid{grid-template-columns:1fr;}
   .d-bento{grid-template-columns:repeat(2,1fr);}
-  .c1,.c2,.c3,.c4,.c5,.c6,.c7{grid-column:span 2;}
+  .c1,.c2,.c3,.c4,.c5,.c6,.c7,.c8{grid-column:span 2;}
   .d-footer{padding:24px 20px;flex-direction:column;gap:8px;text-align:center;}
 }
 </style>
@@ -938,7 +941,7 @@ html,body{height:100%;background:#000;font-family:'Outfit',sans-serif;overflow-x
         <div class="d-avail">Available for Work</div>
         <h1 class="d-hero-name">Sarfaraz<br/><span>Ahmad</span></h1>
         <h2 class="d-hero-role">Full Stack Developer &amp; Team Lead</h2>
-        <p class="d-hero-desc">6+ years building enterprise ERP systems, cross-platform mobile apps, scalable REST APIs and open-source AI/MCP developer tools. <strong>Team Lead at Cartzlink</strong> — creator of <a href="https://github.com/sarfaraz-ahmad-sa/OpenReportOps" target="_blank" style="color:var(--ig-accent);text-decoration:none;font-weight:600;">OpenReportOps</a>.</p>
+        <p class="d-hero-desc">6+ years building enterprise ERP systems, cross-platform mobile apps, scalable REST APIs and open-source developer tools. <strong>Team Lead at Cartzlink</strong> — creator of <a href="https://github.com/sarfaraz-ahmad-sa/OpenReportOps" target="_blank" style="color:var(--ig-accent);text-decoration:none;font-weight:600;">OpenReportOps</a>, <a href="https://github.com/sarfaraz-ahmad-sa/sql-server-health-kit" target="_blank" style="color:var(--ig-accent);text-decoration:none;font-weight:600;">sql-server-health-kit</a> and <a href="https://github.com/sarfaraz-ahmad-sa/env-doctor" target="_blank" style="color:var(--ig-accent);text-decoration:none;font-weight:600;">env-doctor</a>.</p>
         <div class="d-hero-stack">
           <span class="d-stack-chip">PHP / Laravel</span>
           <span class="d-stack-chip">Flutter</span>
@@ -992,7 +995,7 @@ html,body{height:100%;background:#000;font-family:'Outfit',sans-serif;overflow-x
         <div class="d-mini-stats">
           <div class="d-ms"><div class="d-ms-n">6+</div><div class="d-ms-l">YRS EXP</div></div>
           <div class="d-ms"><div class="d-ms-n">10+</div><div class="d-ms-l">PROJECTS</div></div>
-          <div class="d-ms"><div class="d-ms-n">3</div><div class="d-ms-l">PLATFORMS</div></div>
+          <div class="d-ms"><div class="d-ms-n">3</div><div class="d-ms-l">OPEN SOURCE</div></div>
         </div>
       </div>
     </div>
@@ -1009,7 +1012,7 @@ html,body{height:100%;background:#000;font-family:'Outfit',sans-serif;overflow-x
       <div class="d-tile c1">
         <div class="d-t-label">Backend</div>
         <div class="d-t-title">Web Development</div>
-        <div class="d-t-chips"><span class="d-t-chip">PHP</span><span class="d-t-chip">Laravel</span><span class="d-t-chip">Yii</span><span class="d-t-chip">CodeIgniter</span><span class="d-t-chip">MVC</span><span class="d-t-chip">.NET</span></div>
+        <div class="d-t-chips"><span class="d-t-chip">PHP</span><span class="d-t-chip">Laravel</span><span class="d-t-chip">Yii</span><span class="d-t-chip">CodeIgniter</span><span class="d-t-chip">TypeScript</span><span class="d-t-chip">Node.js</span><span class="d-t-chip">.NET</span></div>
       </div>
       <div class="d-tile c2">
         <div class="d-t-label">Database</div>
@@ -1024,7 +1027,7 @@ html,body{height:100%;background:#000;font-family:'Outfit',sans-serif;overflow-x
       <div class="d-tile d-tile-feat c4">
         <div class="d-t-label">Enterprise</div>
         <div class="d-t-title">ERP Systems</div>
-        <div class="d-t-big">5+</div>
+        <div class="d-t-big">6+</div>
         <div class="d-t-chips"><span class="d-t-chip">Sales</span><span class="d-t-chip">Inventory</span><span class="d-t-chip">Accounts</span><span class="d-t-chip">POS</span><span class="d-t-chip">Dispatch</span></div>
       </div>
       <div class="d-tile c5">
@@ -1035,12 +1038,17 @@ html,body{height:100%;background:#000;font-family:'Outfit',sans-serif;overflow-x
       <div class="d-tile c6">
         <div class="d-t-label">Analytics</div>
         <div class="d-t-title">Data & DevOps</div>
-        <div class="d-t-chips"><span class="d-t-chip">Power BI</span><span class="d-t-chip">Python</span><span class="d-t-chip">Git/SVN</span><span class="d-t-chip">Linux</span><span class="d-t-chip">Cron Jobs</span><span class="d-t-chip">SSL</span></div>
+        <div class="d-t-chips"><span class="d-t-chip">Power BI</span><span class="d-t-chip">Python</span><span class="d-t-chip">TypeScript</span><span class="d-t-chip">Node.js</span><span class="d-t-chip">Git</span><span class="d-t-chip">Linux</span><span class="d-t-chip">CI/CD</span></div>
       </div>
       <div class="d-tile c7">
         <div class="d-t-label">Security</div>
         <div class="d-t-title">System Security</div>
         <div class="d-t-chips"><span class="d-t-chip">RBAC</span><span class="d-t-chip">Encryption</span><span class="d-t-chip">Secure APIs</span><span class="d-t-chip">PowerShell</span><span class="d-t-chip">SQL Backup Automation</span></div>
+      </div>
+      <div class="d-tile c8">
+        <div class="d-t-label">AI &amp; Open Source</div>
+        <div class="d-t-title">Developer Tooling</div>
+        <div class="d-t-chips"><span class="d-t-chip">Model Context Protocol (MCP)</span><span class="d-t-chip">AI-assisted Development</span><span class="d-t-chip">CLI Tooling</span><span class="d-t-chip">SQL Server Health Kit</span><span class="d-t-chip">Env Doctor</span><span class="d-t-chip">OpenReportOps</span></div>
       </div>
     </div>
   </section>
@@ -1050,7 +1058,7 @@ html,body{height:100%;background:#000;font-family:'Outfit',sans-serif;overflow-x
     <div class="d-sec-head">
       <span class="d-sec-eyebrow">// 02 — Work</span>
       <div class="d-sec-title">Featured Projects</div>
-      <div class="d-sec-sub">Enterprise systems, mobile apps &amp; integrations built for real business impact. Click any card for details.</div>
+      <div class="d-sec-sub">Open-source tools, enterprise systems, mobile apps &amp; integrations built for real impact. Click any card for details.</div>
     </div>
     <div class="d-projects-grid" id="d-proj-grid"></div>
   </section>
@@ -1066,6 +1074,7 @@ html,body{height:100%;background:#000;font-family:'Outfit',sans-serif;overflow-x
       </div>
       <div class="d-modal-body">
         <div class="d-modal-desc" id="dm-desc"></div>
+        <a class="d-repo-link" id="dm-repo" href="#" target="_blank" rel="noopener" style="display:none;">View on GitHub →</a>
         <div class="d-modal-feats-title">Key Features</div>
         <ul class="d-modal-feats" id="dm-feats"></ul>
         <div id="dm-tags" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px;"></div>
@@ -1088,7 +1097,7 @@ html,body{height:100%;background:#000;font-family:'Outfit',sans-serif;overflow-x
       <div class="d-exp-left">
         <div class="d-exp-company">Cartzlink</div>
         <div class="d-exp-role">Team Lead — ERP Systems &amp; Full Stack Development</div>
-        <div class="d-exp-badge">2019 — Present · 5+ Years</div>
+        <div class="d-exp-badge">2019 — Present · 6+ Years</div>
         <div class="d-exp-loc">KARACHI, PAKISTAN</div>
       </div>
       <div class="d-exp-right">
@@ -1097,7 +1106,20 @@ html,body{height:100%;background:#000;font-family:'Outfit',sans-serif;overflow-x
         <div class="d-exp-item"><div class="d-exp-item-t">API & Integration</div><div class="d-exp-item-d">Architected RESTful APIs with Shopify, WooCommerce, and third-party platforms — automating operations at enterprise scale.</div></div>
         <div class="d-exp-item"><div class="d-exp-item-t">Flutter Mobile</div><div class="d-exp-item-d">Building Order Booking App for Android & iOS — real-time order placement and backend sync for field sales teams.</div></div>
         <div class="d-exp-item"><div class="d-exp-item-t">Business Intelligence</div><div class="d-exp-item-d">Integrated Power BI dashboards with ERP for real-time KPI tracking and data-driven business decision-making.</div></div>
-        <div class="d-exp-item"><div class="d-exp-item-t">Security & Performance</div><div class="d-exp-item-d">System tuning, RBAC, encryption, PowerShell automation for SQL Server backups — secure, scalable enterprise architecture.</div></div>
+        <div class="d-exp-item"><div class="d-exp-item-t">Security &amp; Performance</div><div class="d-exp-item-d">System tuning, RBAC, encryption, PowerShell automation for SQL Server backups — secure, scalable enterprise architecture.</div></div>
+      </div>
+    </div>
+    <div class="d-exp" style="margin-top:24px;">
+      <div class="d-exp-left">
+        <div class="d-exp-company">Open Source</div>
+        <div class="d-exp-role">Creator &amp; Maintainer — Developer Tools</div>
+        <div class="d-exp-badge">2026 — Present</div>
+        <div class="d-exp-loc">GITHUB · MIT LICENSED</div>
+      </div>
+      <div class="d-exp-right">
+        <div class="d-exp-item"><div class="d-exp-item-t">OpenReportOps</div><div class="d-exp-item-d">TypeScript/Node.js toolkit and MCP server that turns report definitions and SQL dependencies into structured, machine-readable knowledge — with validation, diffing, CLI and tests.</div></div>
+        <div class="d-exp-item"><div class="d-exp-item-t">sql-server-health-kit</div><div class="d-exp-item-d">11 read-only T-SQL scripts for daily SQL Server health checks — backups, blocking, slow queries, missing indexes, fragmentation, Query Store and waits.</div></div>
+        <div class="d-exp-item"><div class="d-exp-item-t">env-doctor</div><div class="d-exp-item-d">Zero-dependency PHP CLI that checks Laravel .env files for production mistakes before deploy — debug mode, weak passwords, insecure cookies and more.</div></div>
       </div>
     </div>
   </section>
@@ -1112,7 +1134,9 @@ html,body{height:100%;background:#000;font-family:'Outfit',sans-serif;overflow-x
       <div class="d-ach"><div class="d-ach-num">01</div><div class="d-ach-t">Promoted to Team Lead</div><div class="d-ach-d">Recognized for technical excellence and consistent delivery. Promoted to lead cross-functional teams building enterprise ERP solutions for retail and franchise clients across Pakistan.</div></div>
       <div class="d-ach"><div class="d-ach-num">02</div><div class="d-ach-t">Shopify & WooCommerce APIs</div><div class="d-ach-d">Led seamless API integrations with major e-commerce platforms — reducing manual operations and improving real-time data accuracy across all systems.</div></div>
       <div class="d-ach"><div class="d-ach-num">03</div><div class="d-ach-t">PowerShell SQL Automation</div><div class="d-ach-d">Built automated SQL Server backup systems and scheduled tasks using PowerShell — improving database uptime and enterprise-level disaster recovery readiness.</div></div>
-      <div class="d-ach"><div class="d-ach-num">04</div><div class="d-ach-t">ERP & POS Optimization</div><div class="d-ach-d">Delivered critical ERP module enhancements and POS optimizations recognized by multiple clients for measurably improving daily business operations and revenue reporting.</div></div>
+      <div class="d-ach"><div class="d-ach-num">04</div><div class="d-ach-t">ERP &amp; POS Optimization</div><div class="d-ach-d">Delivered critical ERP module enhancements and POS optimizations recognized by multiple clients for measurably improving daily business operations and revenue reporting.</div></div>
+      <div class="d-ach"><div class="d-ach-num">05</div><div class="d-ach-t">Open Source Developer Tools</div><div class="d-ach-d">Released OpenReportOps, sql-server-health-kit and env-doctor as MIT-licensed open-source projects with documentation, tests and releases — helping developers and DBAs daily.</div></div>
+      <div class="d-ach"><div class="d-ach-num">06</div><div class="d-ach-t">Mentoring &amp; Agile Delivery</div><div class="d-ach-d">Mentored developers in Laravel, Yii, CodeIgniter and Flutter; established coding standards, code reviews and agile workflows that keep teams shipping reliably.</div></div>
     </div>
   </section>
 
@@ -1147,7 +1171,7 @@ html,body{height:100%;background:#000;font-family:'Outfit',sans-serif;overflow-x
 
   <footer class="d-footer">
     <div class="d-footer-l">© 2026 SARFARAZ AHMAD — SARFARAZ.DEV</div>
-    <div class="d-footer-r">PHP · LARAVEL · FLUTTER · SQL SERVER · POWER BI</div>
+    <div class="d-footer-r">PHP · LARAVEL · SQL SERVER · FLUTTER · TYPESCRIPT · MCP</div>
   </footer>
 
 </div><!-- end desktop-view -->
@@ -1157,7 +1181,7 @@ html,body{height:100%;background:#000;font-family:'Outfit',sans-serif;overflow-x
    DATA
 ============================================================ */
 const posts = [
-  {emoji:'📊',bg:'b1',likes:84,loc:'Cartzlink HQ, Karachi',caption:'Retail POS & ERP — 5+ saal ka flagship project. Multi-branch real-time inventory, dispatch automation, accounts module, aur full RBAC. Pakistan ke retail clients ke liye complete business solution.',tags:['#Laravel','#SQLServer','#ERP','#POS','#Pakistan','#RetailTech'],ts:'2 DAYS AGO'},
+  {emoji:'📊',bg:'b1',likes:84,loc:'Cartzlink HQ, Karachi',caption:'Retail POS & ERP — 6+ saal ka flagship project. Multi-branch real-time inventory, dispatch automation, accounts module, aur full RBAC. Pakistan ke retail clients ke liye complete business solution.',tags:['#Laravel','#SQLServer','#ERP','#POS','#Pakistan','#RetailTech'],ts:'2 DAYS AGO'},
   {emoji:'📱',bg:'b2',likes:61,loc:'Karachi, Pakistan',caption:'Flutter Order Booking App — Android & iOS dono pe. Field sales teams ke liye real-time order placement, offline sync, aur live inventory check. 🚀',tags:['#Flutter','#Mobile','#Laravel','#Android','#iOS'],ts:'1 WEEK AGO'},
   {emoji:'👗',bg:'b3',likes:39,loc:'Karachi',caption:'Swirl Style ke liye pura platform build kiya — fashion brand launch se pehle. Inventory, dispatch automation, aur Power BI dashboards sab ready.',tags:['#CodeIgniter','#MySQL','#PowerBI','#FashionTech'],ts:'2 YEARS AGO'},
   {emoji:'🔄',bg:'b4',likes:28,loc:'Cartzlink',caption:'Sync Automation Modules — cron-based order sync, intelligent duplicate detection, aur daily summaries. Manual kaam zero ho gaya. ✅',tags:['#Yii','#Automation','#CronJobs','#SQLServer'],ts:'3 YEARS AGO'},
@@ -1169,7 +1193,7 @@ const posts = [
 ];
 
 const stories = [
-  {emoji:'💼',title:'ERP Work',age:'2h',desc:'5+ saal enterprise ERP banaya. Retail & franchise ke liye complete solutions — POS, inventory, dispatch, accounts.',chips:['Laravel','SQL Server','ERP','POS']},
+  {emoji:'💼',title:'ERP Work',age:'2h',desc:'6+ saal enterprise ERP banaya. Retail & franchise ke liye complete solutions — POS, inventory, dispatch, accounts.',chips:['Laravel','SQL Server','ERP','POS']},
   {emoji:'📱',title:'Flutter Dev',age:'5h',desc:'Android & iOS dono ke liye Flutter apps. Order Booking App abhi bhi active development mein hai.',chips:['Flutter','Android','iOS','Mobile']},
   {emoji:'🔗',title:'APIs',age:'1d',desc:'Shopify, WooCommerce, payment gateways — sab ERP se connected. REST APIs aur Webhooks meri specialty.',chips:['REST API','Shopify','WooCommerce','Webhooks']},
   {emoji:'📊',title:'Power BI',age:'3d',desc:'ERP data ko Power BI mein visualize karta hoon. Real-time KPI dashboards.',chips:['Power BI','Analytics','KPI','Reporting']},
@@ -1178,13 +1202,15 @@ const stories = [
 ];
 
 const projData = [
-  {num:'01',cat:'api',emoji:'🚀',title:'OpenReportOps',short:'Open-source toolkit for reporting estates and AI assistants.',desc:'OpenReportOps normalizes report definitions, database dependencies and formulas into structured, machine-readable knowledge — with validation, diffing, CLI and an MCP server for AI assistants. Built with TypeScript, Node.js, SQL adapters and automated tests.',tags:['TypeScript','Node.js','MCP','SQL','Open Source'],year:'2026',client:'Open Source · MIT',status:'Ongoing',features:['Report-definition parser and normalized model','Dependency graph and formula analysis','Schema-backed validation and diffing','CLI and MCP server for AI assistants','SQL Server, MySQL and PostgreSQL adapters','CI, unit tests and security documentation']},
-  {num:'02',cat:'erp',emoji:'📊',title:'Retail POS & ERP',short:'End-to-end ERP + POS for fashion and wholesale brands.',desc:'Complete end-to-end ERP and POS solution designed for fashion and wholesale brands. Automated the entire business workflow from sales and inventory to dispatch and accounting.',tags:['Laravel','SQL Server','ERP','POS'],year:'2019–Present',client:'Cartzlink',status:'Ongoing',features:['Multi-branch POS with real-time sync','Automated inventory tracking and alerts','Sales reporting and analytics dashboard','Dispatch management with status tracking','Full accounts and ledger module','Role-based access control (RBAC)']},
-  {num:'03',cat:'mobile',emoji:'📱',title:'Order Booking App',short:'Flutter app for field sales teams with real-time sync.',desc:'Mobile-first Flutter application built for on-field sales representatives. Enables real-time order placement, live tracking, and seamless backend synchronization on Android and iOS.',tags:['Flutter','Laravel API','Android','iOS'],year:'2023–Present',client:'Cartzlink',status:'In Progress',features:['Real-time order placement and tracking','Offline mode with sync on reconnect','Customer catalog with search and filters','Live inventory availability check','Order history and status updates','Push notifications']},
-  {num:'04',cat:'erp',emoji:'👗',title:'Swirl Style Platform',short:'Full operational platform for fashion brand launch.',desc:'Full operational business platform for Swirl Style fashion brand. Integrated inventory management, dispatch automation, and Power BI reporting for smooth day-one operations.',tags:['CodeIgniter','MySQL','Power BI'],year:'2022',client:'Swirl Style',status:'Completed',features:['Product catalog and inventory','Automated dispatch workflow','Power BI dashboard integration','Sales and revenue reporting','Supplier management','Barcode scanning support']},
-  {num:'05',cat:'api',emoji:'🔄',title:'Sync Automation',short:'Automated order sync and intelligent duplicate detection.',desc:'Suite of automated modules handling summary generation, order synchronization, and intelligent duplicate record detection. Dramatically reduced manual data entry.',tags:['Yii','Cron Jobs','SQL Server','Automation'],year:'2021–2023',client:'Cartzlink',status:'Completed',features:['Scheduled cron-based order sync','Duplicate record detection','Auto-generated daily/weekly summaries','Cross-platform data reconciliation','Error logging and alerts','Admin dashboard for sync status']},
+  {num:'01',cat:'oss',emoji:'🚀',title:'OpenReportOps',short:'Open-source reporting analysis toolkit with an MCP server for AI assistants.',desc:'OpenReportOps normalizes report definitions, database dependencies and formulas into structured, machine-readable knowledge — with validation, diffing, CLI and an MCP server for AI assistants. Built with TypeScript, Node.js, SQL adapters and automated tests.',tags:['TypeScript','Node.js','MCP','SQL','Open Source'],year:'2026',client:'Open Source · MIT',status:'Ongoing',repo:'https://github.com/sarfaraz-ahmad-sa/OpenReportOps',features:['Report-definition parser and normalized model','Dependency graph and formula analysis','Schema-backed validation and diffing','CLI and MCP server for AI assistants','SQL Server, MySQL and PostgreSQL adapters','CI, unit tests and security documentation']},
+  {num:'02',cat:'oss',emoji:'🩺',title:'SQL Server Health Kit',short:'11 read-only T-SQL scripts for daily SQL Server health checks.',desc:'A practical open-source kit for DBAs and developers: server overview, backup status, blocking, slow queries, missing indexes, fragmentation, database size, failed jobs, wait statistics, largest tables and Query Store top queries. Includes a results interpretation guide.',tags:['T-SQL','SQL Server','DBA','Open Source'],year:'2026',client:'Open Source · MIT',status:'Ongoing',repo:'https://github.com/sarfaraz-ahmad-sa/sql-server-health-kit',features:['Read-only scripts — no changes to your server','Backup and failed-job checks for daily routine','Blocking, lock waits and slow-query analysis','Missing index and fragmentation guidance','Query Store historical top queries','Interpretation guide, permissions table and docs']},
+  {num:'03',cat:'oss',emoji:'🧰',title:'Env Doctor',short:'Zero-dependency PHP CLI that checks Laravel .env before deploy.',desc:'Env Doctor scans a Laravel .env file locally for common production mistakes — debug mode in production, missing APP_KEY, weak database passwords, insecure session cookies, HTTP APP_URL and debug logging. Read-only, offline, with JSON output and CI exit codes.',tags:['PHP','Laravel','CLI','Security','Open Source'],year:'2026',client:'Open Source · MIT',status:'Ongoing',repo:'https://github.com/sarfaraz-ahmad-sa/env-doctor',features:['Detects debug mode and missing APP_KEY','Flags weak or empty database passwords','Checks HTTPS URL and secure session cookies','Human-readable and --json output','Exit codes ready for CI pipelines','Zero dependencies, 19 automated tests']},
+  {num:'04',cat:'erp',emoji:'📊',title:'Retail POS & ERP',short:'End-to-end ERP + POS for fashion and wholesale brands.',desc:'Complete end-to-end ERP and POS solution designed for fashion and wholesale brands. Automated the entire business workflow from sales and inventory to dispatch and accounting.',tags:['Laravel','SQL Server','ERP','POS'],year:'2019–Present',client:'Cartzlink',status:'Ongoing',features:['Multi-branch POS with real-time sync','Automated inventory tracking and alerts','Sales reporting and analytics dashboard','Dispatch management with status tracking','Full accounts and ledger module','Role-based access control (RBAC)']},
+  {num:'05',cat:'mobile',emoji:'📱',title:'Order Booking App',short:'Flutter app for field sales teams with real-time sync.',desc:'Mobile-first Flutter application built for on-field sales representatives. Enables real-time order placement, live tracking, and seamless backend synchronization on Android and iOS.',tags:['Flutter','Laravel API','Android','iOS'],year:'2023–Present',client:'Cartzlink',status:'In Progress',features:['Real-time order placement and tracking','Offline mode with sync on reconnect','Customer catalog with search and filters','Live inventory availability check','Order history and status updates','Push notifications']},
   {num:'06',cat:'api',emoji:'🔗',title:'E-Commerce Bridge',short:'RESTful API linking Shopify & WooCommerce to ERP.',desc:'Robust RESTful API bridge connecting Shopify, WooCommerce, and payment gateways to the internal ERP system. Unified multi-channel retail and eliminated manual order processing.',tags:['Shopify API','WooCommerce','REST','Webhooks'],year:'2021–2022',client:'Cartzlink',status:'Completed',features:['Bi-directional Shopify/WooCommerce sync','Real-time inventory push','Automated order import to ERP','Payment gateway reconciliation','Webhook event handling','Error retry system']},
-  {num:'07',cat:'social',emoji:'💬',title:'Jinn Social Platform',short:'Community app — posts, media uploads, engagement.',desc:'Full-featured community social platform called Jinn (Our Expression Inspired). Users create accounts, post content, upload media, like and comment — Flutter frontend, PHP backend.',tags:['Flutter','PHP','MySQL','Community'],year:'2023–2024',client:'Personal Venture',status:'Completed',features:['User accounts and profiles','Post creation with media uploads','Like, comment, and share','Real-time notifications','Content moderation tools','Scalable feed algorithm']},
+  {num:'07',cat:'api',emoji:'🔄',title:'Sync Automation',short:'Automated order sync and intelligent duplicate detection.',desc:'Suite of automated modules handling summary generation, order synchronization, and intelligent duplicate record detection. Dramatically reduced manual data entry.',tags:['Yii','Cron Jobs','SQL Server','Automation'],year:'2021–2023',client:'Cartzlink',status:'Completed',features:['Scheduled cron-based order sync','Duplicate record detection','Auto-generated daily/weekly summaries','Cross-platform data reconciliation','Error logging and alerts','Admin dashboard for sync status']},
+  {num:'08',cat:'erp',emoji:'👗',title:'Swirl Style Platform',short:'Full operational platform for fashion brand launch.',desc:'Full operational business platform for Swirl Style fashion brand. Integrated inventory management, dispatch automation, and Power BI reporting for smooth day-one operations.',tags:['CodeIgniter','MySQL','Power BI'],year:'2022',client:'Swirl Style',status:'Completed',features:['Product catalog and inventory','Automated dispatch workflow','Power BI dashboard integration','Sales and revenue reporting','Supplier management','Barcode scanning support']},
+  {num:'09',cat:'social',emoji:'💬',title:'Jinn Social Platform',short:'Community app — posts, media uploads, engagement.',desc:'Full-featured community social platform called Jinn (Our Expression Inspired). Users create accounts, post content, upload media, like and comment — Flutter frontend, PHP backend.',tags:['Flutter','PHP','MySQL','Community'],year:'2023–2024',client:'Personal Venture',status:'Completed',features:['User accounts and profiles','Post creation with media uploads','Like, comment, and share','Real-time notifications','Content moderation tools','Scalable feed architecture']},
 ];
 
 /* ============================================================
@@ -1373,7 +1399,7 @@ function closeStory() {
 function buildDProjects() {
   const grid = document.getElementById('d-proj-grid');
   if(!grid) return;
-  const badgeMap = {erp:'badge-erp',mobile:'badge-mobile',api:'badge-api',social:'badge-social'};
+  const badgeMap = {erp:'badge-erp',mobile:'badge-mobile',api:'badge-api',social:'badge-social',oss:'badge-oss'};
   const statusMap = {Ongoing:'status-ongoing','In Progress':'status-progress',Completed:'status-done'};
   grid.innerHTML = projData.map((p,i)=>`
     <div class="d-proj cat-${p.cat}" onclick="openDModal(${i})">
@@ -1395,12 +1421,14 @@ buildDProjects();
 
 function openDModal(i) {
   const p = projData[i];
-  const badgeMap = {erp:'badge-erp',mobile:'badge-mobile',api:'badge-api',social:'badge-social'};
+  const badgeMap = {erp:'badge-erp',mobile:'badge-mobile',api:'badge-api',social:'badge-social',oss:'badge-oss'};
   const statusMap = {Ongoing:'status-ongoing','In Progress':'status-progress',Completed:'status-done'};
   document.getElementById('dm-emoji').textContent = p.emoji;
   document.getElementById('dm-badge').innerHTML = `<div class="d-proj-badge ${badgeMap[p.cat]}" style="margin-bottom:12px;">${p.cat.toUpperCase()}</div>`;
   document.getElementById('dm-title').textContent = p.title;
   document.getElementById('dm-desc').textContent = p.desc;
+  const repoEl = document.getElementById('dm-repo');
+  if (p.repo) { repoEl.href = p.repo; repoEl.style.display = 'inline-flex'; } else { repoEl.style.display = 'none'; }
   document.getElementById('dm-feats').innerHTML = p.features.map(f=>`<li>${f}</li>`).join('');
   document.getElementById('dm-tags').innerHTML = p.tags.map(t=>`<span class="d-proj-tag">${t}</span>`).join('');
   document.getElementById('dm-client').textContent = p.client;

@@ -13,7 +13,7 @@
   "bio": [
    "I'm <strong>Sarfaraz Ahmad</strong> — a Full Stack Developer and Team Lead at <strong>Cartzlink, Karachi</strong>. Since 2019, I've been architecting and leading enterprise ERP systems powering retail and franchise operations across Pakistan.",
    "My core expertise: <strong>PHP (Laravel, Yii, CodeIgniter)</strong>, deep <strong>SQL Server & MySQL optimization</strong>, and scalable REST API design. I build systems that grow — multi-branch POS, real-time inventory, automated dispatch, and accounting workflows.",
-   "Currently building open-source developer tooling with TypeScript, Node.js and the Model Context Protocol (OpenReportOps), alongside Flutter apps and Power BI dashboards connected to ERP data.",
+   "Currently building open-source developer tooling with TypeScript, Node.js and the Model Context Protocol (OpenReportOps), alongside practical SQL Server health scripts (sql-server-health-kit) and Laravel tooling (env-doctor).",
    "Beyond code, I mentor developers, establish coding standards, and drive agile workflows that keep teams delivering high-quality software on time and within scope."
   ],
   "quote": "Fast learner. Problem solver. Team builder. Delivering high-performance software since day one.",
@@ -31,7 +31,7 @@
    {
     "value": "3",
     "suffix": "",
-    "label": "Platforms"
+    "label": "Open Source"
    }
   ],
   "education": "Aptech ADSE · VU",
@@ -46,7 +46,8 @@
     "Laravel",
     "Yii",
     "CodeIgniter",
-    "MVC",
+    "TypeScript",
+    "Node.js",
     ".NET"
    ]
   },
@@ -117,16 +118,28 @@
     "PowerShell",
     "SQL Backup"
    ]
+  },
+  {
+   "title": "AI & Open Source",
+   "span": 3,
+   "chips": [
+    "Model Context Protocol (MCP)",
+    "AI-assisted Development",
+    "CLI Tooling",
+    "OpenReportOps",
+    "SQL Server Health Kit",
+    "Env Doctor"
+   ]
   }
  ],
  "projects": [
   {
-   "id": 0,
+   "id": 1,
    "num": "01",
-   "cat": "api",
+   "cat": "oss",
    "title": "OpenReportOps",
-   "short": "Open-source toolkit for reporting estates and AI assistants.",
-   "desc": "OpenReportOps normalizes report definitions, database dependencies and formulas into structured, machine-readable knowledge with validation, diffing, CLI and an MCP server for AI assistants.",
+   "short": "Open-source reporting analysis toolkit with an MCP server for AI assistants.",
+   "desc": "OpenReportOps normalizes report definitions, database dependencies and formulas into structured, machine-readable knowledge — with validation, diffing, CLI and an MCP server for AI assistants.",
    "tags": [
     "TypeScript",
     "Node.js",
@@ -147,8 +160,59 @@
    ]
   },
   {
-   "id": 1,
+   "id": 2,
    "num": "02",
+   "cat": "oss",
+   "title": "SQL Server Health Kit",
+   "short": "11 read-only T-SQL scripts for daily SQL Server health checks.",
+   "desc": "A practical open-source kit for DBAs and developers: backups, blocking, slow queries, missing indexes, fragmentation, waits, failed jobs and Query Store.",
+   "tags": [
+    "T-SQL",
+    "SQL Server",
+    "DBA",
+    "Open Source"
+   ],
+   "year": "2026",
+   "client": "Open Source · MIT",
+   "status": "Ongoing",
+   "features": [
+    "Read-only scripts",
+    "Daily backup and job checks",
+    "Blocking and slow-query analysis",
+    "Missing index and fragmentation guidance",
+    "Query Store top queries",
+    "Results interpretation guide"
+   ]
+  },
+  {
+   "id": 3,
+   "num": "03",
+   "cat": "oss",
+   "title": "Env Doctor",
+   "short": "Zero-dependency PHP CLI that checks Laravel .env before deploy.",
+   "desc": "Env Doctor scans a Laravel .env file locally for common production mistakes — debug mode, missing APP_KEY, weak DB passwords, insecure cookies, HTTP URL and debug logging.",
+   "tags": [
+    "PHP",
+    "Laravel",
+    "CLI",
+    "Security",
+    "Open Source"
+   ],
+   "year": "2026",
+   "client": "Open Source · MIT",
+   "status": "Ongoing",
+   "features": [
+    "Detect debug mode in production",
+    "Missing APP_KEY check",
+    "Weak/empty DB password check",
+    "HTTPS and secure cookie check",
+    "JSON output for CI",
+    "Zero dependencies, 19 tests"
+   ]
+  },
+  {
+   "id": 1,
+   "num": "04",
    "cat": "erp",
    "title": "Retail POS & ERP",
    "short": "End-to-end ERP + POS for fashion and wholesale brands.",
@@ -173,7 +237,7 @@
   },
   {
    "id": 2,
-   "num": "03",
+   "num": "05",
    "cat": "mobile",
    "title": "Order Booking App",
    "short": "Flutter mobile app for field sales teams with real-time sync.",
@@ -198,7 +262,7 @@
   },
   {
    "id": 3,
-   "num": "04",
+   "num": "06",
    "cat": "erp",
    "title": "Swirl Style Platform",
    "short": "Full operational platform for fashion brand launch.",
@@ -222,7 +286,7 @@
   },
   {
    "id": 4,
-   "num": "05",
+   "num": "07",
    "cat": "api",
    "title": "Sync Automation Modules",
    "short": "Automated modules for order sync and duplicate detection.",
@@ -247,7 +311,7 @@
   },
   {
    "id": 5,
-   "num": "06",
+   "num": "08",
    "cat": "api",
    "title": "E-Commerce API Bridge",
    "short": "RESTful API linking Shopify & WooCommerce to ERP.",
@@ -272,7 +336,7 @@
   },
   {
    "id": 6,
-   "num": "07",
+   "num": "09",
    "cat": "social",
    "title": "Jinn Social Platform",
    "short": "Community app with posts, media uploads, and engagement.",
@@ -348,6 +412,16 @@
    "num": "04",
    "title": "ERP & POS Optimization",
    "desc": "Delivered critical ERP module enhancements and POS optimizations recognized by multiple clients for measurably improving daily business operations."
+  },
+  {
+   "num": "05",
+   "title": "Open Source Developer Tools",
+   "desc": "Released OpenReportOps, sql-server-health-kit and env-doctor as MIT-licensed open-source projects with docs, tests and releases."
+  },
+  {
+   "num": "06",
+   "title": "Mentoring & Agile Delivery",
+   "desc": "Mentored developers in Laravel, Yii, CodeIgniter and Flutter; established coding standards, reviews and agile workflows."
   }
  ],
  "education": [
